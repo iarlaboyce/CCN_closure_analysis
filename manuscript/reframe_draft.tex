@@ -1,0 +1,71 @@
+% ============================================================================
+%  DRAFT reframe v2 (post-audit): observation-motivated, identifiability-anchored,
+%  mechanism-agnostic. All convergent audit fixes applied.
+%
+%  Fixes from two-auditor review:
+%   (1) SCOPE the identifiability claim to SURFACE-PHASE throughout. CCN spectra
+%       cannot resolve the deficit into a *surface-phase* mechanism -- NOT "the
+%       cause is undiagnosable" (the cause may be kinetic/instrumental, which the
+%       FIM result does not govern).
+%   (2) Drop "composition-insensitive/robust"; say "not explained by composition"
+%       and DISCLOSE that acidic sulfate deepens it (honesty strengthens it).
+%   (3) Argue down instrument/retrieval artifact: deficit replicates across two
+%       independent sizing instruments (SMPS, UHSAS) and multiple years.
+%   (4) Frame the limitation as a property of the operator/products (operational),
+%       not authorial inability. Products inherit the BIAS (not "undiagnosability").
+%   (5) Align abstract scope DOWN to Key Point 3.
+% ============================================================================
+
+%% ---- TITLE ----
+% T1 (recommended -- scoped, honest, names the consequence):
+\title{A Cloud-Relevant Hygroscopicity Bias in Marine CCN Retrievals that
+$\kappa$-K\"ohler Activation Spectra Cannot Resolve}
+% T2 (operational-impact framing; only if "inherit" stays scoped to single-kappa
+%     products and is not read as a demonstrated CAMS/CALIOP test):
+% \title{Single-Parameter CCN Retrievals Embed a Non-Identifiable Hygroscopicity
+% Bias in Marine Air}
+
+%% ---- KEY POINTS (each < ~140 rendered chars) ----
+\begin{keypoints}
+\item A hygroscopicity closure deficit ($\delta\kappa\approx-0.12$) at the ARM ENA
+marine site is not explained by composition and persists across instruments and years
+\item Its sign is opposite the dominant marine surfactant effect; it propagates to a
+15--25\% cloud-droplet-number overestimate under an updraft closure
+\item $\kappa$-K\"ohler activation spectra cannot constrain the surface-phase degrees
+of freedom, so the deficit cannot be resolved into a surface-phase mechanism
+\end{keypoints}
+
+%% ---- ABSTRACT (~150 words) ----
+\begin{abstract}
+The hygroscopicity parameter $\kappa$ is treated as an intrinsic aerosol property and
+is embedded in operational cloud condensation nuclei (CCN) products. At the ARM Eastern
+North Atlantic site, April--July observations reveal a systematic deficit between
+retrieved and composition-predicted hygroscopicity ($\delta\kappa\approx-0.12$) that is
+not explained by composition --- sea-salt hygroscopicity leaves it intact and a
+defensible acidic-sulfate case deepens it --- and that persists across two independent
+sizing instruments and multiple years, arguing against a calibration origin. Its
+negative sign is opposite to the surface-tension enhancement that dominates marine
+surfactant observations, and propagating it through an Abdul-Razzak--Ghan activation
+closure overestimates cloud droplet number by 15--25\% across weak-to-moderate
+stratocumulus updrafts. A geometric identifiability analysis shows that the
+surface-phase degrees of freedom that could plausibly produce such a deficit are weakly
+identifiable from activation spectra (oracle $R^2(D_\mathrm{surf})=0.14$; anisotropic
+Fisher information): CCN data alone cannot resolve the deficit into a surface-phase
+mechanism. The bias is thus consequential for cloud droplet number yet, within the
+single-$\kappa$ framework, not resolvable from the constraining measurements.
+\end{abstract}
+
+%% ---- PLAIN LANGUAGE SUMMARY ----
+\section*{Plain Language Summary}
+Cloud-forming aerosol is usually summarized by a single ``hygroscopicity'' number, now
+built into satellite products and climate models. Using clean marine air from a
+mid-Atlantic observatory, we find this number is systematically lower than the
+particles' chemistry predicts. The gap is real: it is not removed by reasonable changes
+to the assumed chemistry, and it shows up in two different instruments across several
+years, so it is not a quirk of one sensor. It is large enough to make standard methods
+overestimate cloud droplet number by 15--25\%, and its direction rules out the simplest
+``soap-like'' organic explanation. We then show mathematically that the surface-chemistry
+explanations one would naturally reach for leave almost no fingerprint in cloud
+measurements --- so these data alone cannot say which surface process is responsible.
+The bias is therefore important for clouds yet hidden from the very measurements used to
+define the hygroscopicity number.

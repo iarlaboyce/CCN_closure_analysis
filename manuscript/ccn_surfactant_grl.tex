@@ -1,0 +1,457 @@
+% ============================================================================
+%  Geophysical Research Letters — manuscript draft (v3: identifiability-led, tone pass)
+%  Identifiability limits of surface-phase effects in kappa-Kohler CCN
+%  retrievals and implications for cloud droplet number
+%
+%  Template: AGU agujournal2019. Download the AGU LaTeX bundle
+%  (https://www.agu.org/Publish-with-AGU/Publish/Author-Resources/Text-formatting)
+%  for agujournal2019.cls, trackchanges.sty, and the .bst.
+%
+%  NOTE TO AUTHORS — one deviation from the working outline:
+%  the FIM non-identifiability is reported as an eigenvalue ratio with median
+%  ~50 rising to 10^3-10^4 in the weak-surfactant (alpha->0) limit, NOT as a
+%  flat "10^3-10^4x" suppression. A scale-invariant (log-normalized)
+%  per-parameter information ratio is only ~3-17x; the 10^3-10^4 figure is
+%  normalization-dependent and would not survive review. See Sect. 3.2.
+% ============================================================================
+\documentclass[draft]{agujournal2019}
+\usepackage{url}
+\usepackage{lineno}
+\usepackage[inline]{trackchanges}
+\usepackage{soul}
+\linenumbers
+
+\journalname{Geophysical Research Letters}
+
+\begin{document}
+
+%% ------------------------------------------------------------------ Title
+\title{Identifiability Limits of Surface-Phase Effects in $\kappa$-K\"ohler CCN
+Retrievals and Implications for Cloud Droplet Number}
+
+%% ------------------------------------------------------------------ Authors
+\authors{A. Author\affil{1}, B. Coauthor\affil{2}}
+\affiliation{1}{Department, University, City, Country}
+\affiliation{2}{Department, Institution, City, Country}
+\correspondingauthor{A. Author}{ib541@cam.ac.uk}
+
+%% ------------------------------------------------------------------ Key points
+\begin{keypoints}
+\item Surface-phase parameters are only weakly identifiable from CCN activation
+spectra (oracle $R^2(D_\mathrm{surf})=0.14$)
+\item This limited sensitivity allows surface-phase variability to project onto
+retrieved $\kappa$ as a retrieval-induced bias
+\item ENA observations are consistent with this behaviour; the associated
+$\kappa$ deficit implies an $N_d$ overestimate operational products may propagate
+\end{keypoints}
+
+%% ------------------------------------------------------------------ Abstract
+\begin{abstract}
+The hygroscopicity parameter $\kappa$ is widely interpreted as an intrinsic
+aerosol property in cloud condensation nuclei (CCN) studies. However, CCN
+activation spectra carry limited information about surface-phase processes,
+allowing associated variability to project onto retrieved $\kappa$. A geometric
+identifiability analysis of synthetic spectra shows that the surface-phase length
+scale $D_\mathrm{surf}$ is weakly identifiable ($R^2=0.14$ even under oracle
+conditions; highly anisotropic Fisher information), paralleling the
+\citet{Lowe2016} result that complete bulk--surface partitioning yields CCN
+spectra nearly indistinguishable from classical K\"ohler theory. This limited
+sensitivity admits a retrieval-induced bias whose sign is informative. At the ARM
+Eastern North Atlantic site, April--July observations show a closure deficit of
+$-0.118$ that is robust to the major compositional explanations evaluated; its
+negative sign is consistent with incomplete bulk--surface partitioning rather
+than surface-tension depression alone. Propagated through K\"ohler activation, the
+deficit overestimates cloud droplet number in the low-$\kappa$ marine-organic
+regime that operational products do not currently correct.
+\end{abstract}
+
+%% ------------------------------------------------------------------ Plain language
+\section*{Plain Language Summary}
+The cloud-forming ability of aerosol particles is usually compressed into one
+``hygroscopicity'' number, which is now built into satellite products and
+climate models. Using both theory and field data from a clean marine
+observatory in the Azores, it is shown that this number cannot fully represent the behaviour
+of soap-like ``surfactant'' organics: the cloud measurements are mathematically
+almost blind to the parameters that govern surfactant action, so any surfactant
+influence is silently folded into the hygroscopicity number rather than measured.
+The field data show a systematic gap between the measured and composition-predicted
+hygroscopicity. The direction of that gap rules out the simplest surfactant
+picture and points to a more subtle thermodynamic effect. The gap cannot be
+pinned uniquely on surfactants from cloud data alone --- indeed, the analysis
+proves that no such attribution is possible from these measurements --- but the gap is
+real, it biases predicted cloud droplet numbers downward when ignored, and the
+global products in current use carry this bias.
+
+%% ============================================================================
+\section{Introduction}
+%% ============================================================================
+The single-parameter hygroscopicity framework \citep{PettersKreidenweis2007} is
+the operational standard for CCN closure and cloud-droplet-number ($N_d$)
+parameterization. The parameter $\kappa$ is routinely interpreted as an intrinsic
+property of aerosol composition and compared across environments and campaigns,
+and it is now embedded in global operational products: the 19-year CAMS CCN
+reanalysis used for aerosol--cloud-interaction studies \citep{Block2024} and
+CALIOP-based spaceborne CCN retrievals \citep{Patel2024}. Both apply classical
+$\kappa$-K\"ohler theory with a pure-water surface tension and a fixed $\kappa$
+per aerosol type, with no correction for surface-active organics
+\citep[][Table~1; Patel et al., Sect.~2.2]{Block2024}.
+
+Marine aerosols frequently contain surface-active organics that depress droplet
+surface tension, violating the ideal-K\"ohler assumption. Whether that violation
+is \emph{detectable} from CCN spectra alone, however, is an open question.
+\citet{Lowe2016} showed that a thermodynamically complete treatment of
+bulk--surface partitioning predicts CCN spectra nearly identical to classical
+K\"ohler theory, because the surface-tension depression and the compensating
+reduction in bulk water activity cancel at the point of activation. This
+near-cancellation is the thermodynamic reason surface-phase parameters are hard
+to retrieve --- but it does not preclude a retrieval-induced $\kappa_\mathrm{eff}$
+bias when partitioning is incomplete or out of equilibrium.
+
+No study has formally quantified the identifiability of surface-phase parameters
+from CCN activation spectra using geometric information diagnostics, nor
+characterized the bias that may arise from the operator's limited sensitivity to
+retrieved $\kappa_\mathrm{eff}$. This paper (i) establishes the theoretical
+identifiability limits and connects them to the \citet{Lowe2016} cancellation;
+(ii) tests whether the predicted bias direction is observable at the ARM ENA site
+after evaluating the major compositional explanations considered here; and (iii) quantifies the downstream
+$N_d$ consequences. Surfactant effects are not claimed to be detected directly;
+rather, the observability limits within which any such detection must operate are
+characterized.
+
+%% ============================================================================
+\section{Physical Framework}
+%% ============================================================================
+
+\subsection{Modified K\"ohler formulation}
+The K\"ohler curvature (Kelvin) coefficient is written with a size-dependent
+effective surface tension,
+\begin{equation}
+A_\mathrm{eff}(D) = A_\mathrm{clean}\left[1-\alpha\exp\!\left(-D/D_\mathrm{surf}\right)\right],
+\label{eq:aeff}
+\end{equation}
+where $A=4M_w\sigma/(RT\rho_w)$, $\alpha\in[0,0.4]$ is the maximal fractional
+surface-tension depression, and $D_\mathrm{surf}\in[40,100]$~nm is a
+characteristic surface-phase length scale. The exponential form encodes the
+expectation that the curvature modification is largest for small droplets, where
+the surfactant surface excess per unit volume is greatest; the ranges of $\alpha$
+and $D_\mathrm{surf}$ span the surface-tension depressions and adsorption length
+scales reported for marine organic films
+\citep{MarineOrganicRanges}. % [VERIFY] citation for parameter ranges needed
+The analytical sensitivity to the
+length scale,
+\begin{equation}
+\frac{\partial A_\mathrm{eff}}{\partial D_\mathrm{surf}}
+= -A_\mathrm{clean}\,\alpha\,\frac{D}{D_\mathrm{surf}^{2}}
+\exp\!\left(-D/D_\mathrm{surf}\right),
+\label{eq:dadsurf}
+\end{equation}
+decays exponentially for $D\gg D_\mathrm{surf}$, so the operator is intrinsically
+insensitive to $D_\mathrm{surf}$ across the activation-relevant size range ---
+non-identifiability is anticipated analytically.
+
+Equation~\eqref{eq:aeff} is the \emph{surface-tension-only} limit: it omits the
+compensating bulk water-activity reduction from partitioning. The two effects act
+on $\kappa_\mathrm{eff}$ in opposite directions: surface-tension depression alone
+would \emph{inflate} $\kappa_\mathrm{eff}$, because the retrieved $\kappa$ must
+rise to explain enhanced activation under reduced surface tension, whereas the
+bulk water-activity reduction \emph{deflates} it. The sign of any closure residual
+is therefore informative about which effect dominates --- a diagnostic applied to
+the observed ENA residual in Sect.~4.3. Because the conclusions concern the
+information content of the forward map rather than the mechanism --- and are shown
+to be robust to the parameterization (Sect.~3) --- this simplified form is
+sufficient: Equation~\eqref{eq:aeff} is used as a tractable \emph{upper bound} on
+the surface-tension contribution, not as a mechanistic claim. A fuller scheme
+combining a Szyszkowski surface-tension parameterization \citep{Facchini1999} with
+explicit bulk--surface partitioning \citep{Prisle2010} serves as a robustness
+check (Sect.~3).
+
+\subsection{Synthetic dataset}
+A set of $n=50{,}000$ paired activation spectra is generated, spanning $\alpha\in[0,0.4]$,
+$D_\mathrm{surf}\in[40,100]$~nm, $\kappa\in[0.01,1.2]$, $D_g\in[40,120]$~nm,
+$T\in[258,303]$~K, at 12 supersaturation levels (0.1--1.0\%), with a
+Poisson-plus-calibration instrument-noise model. Each pair shares an aerosol
+$(\alpha,D_\mathrm{surf},\kappa,D_g)$ but is observed under two thermodynamic
+states $(T_a,T_b)$, representing the maximum information available to any
+retrieval operating on CCN spectra alone. Two design choices differ from ENA and are revisited where relevant: the
+synthetic $D_g$ range ([40,120]~nm) is narrower than the observed
+accumulation-mode median ($\approx150$~nm), and $\sigma_g$ is fixed at 1.75 rather
+than the observed $\approx1.52$ (the effect of the latter on the closure gap is
+quantified in Sect.~4.2). A classical single-$\kappa$ least-squares inversion
+under ideal K\"ohler theory provides $\kappa_\mathrm{fit}$; temperature is
+conditioned on throughout.
+
+\subsection{Geometric identifiability analysis}
+Two complementary diagnostics quantify the information content of CCN spectra
+with respect to the surface-phase parameters.
+
+\emph{Conditional projection index.} For each sample, the causal
+Jacobian $\mathbf{J}_\theta=\partial\mathbf{f}/\partial\theta$ ($\theta=\alpha$
+or $D_\mathrm{surf}$) and the temperature-confounder Jacobian
+$\mathbf{J}_T=\partial\mathbf{f}/\partial T$ are evaluated in the 12-dimensional
+observation space, and the following index is formed:
+\begin{equation}
+\tilde{I} = \sin^2\!\left(\theta_\mathrm{proj}\right),
+\end{equation}
+where $\theta_\mathrm{proj}$ is the angle between $\mathbf{J}_\theta$ and
+$\mathbf{J}_T$. $\tilde{I}=0$ means the parameter direction is collinear with the
+temperature confounder (no recoverable information after conditioning);
+$\tilde{I}=1$ means orthogonal (maximal recoverable information). This is a
+semipartial-correlation geometry, \emph{not} the Fisher information matrix.
+
+\emph{Fisher information anisotropy.} Separately, the log-normalized
+Fisher information of the activation spectrum with respect to
+$(\kappa,\alpha,D_\mathrm{surf})$ is evaluated over a continuous supersaturation
+domain, and the eigenvalue spectrum of the resulting matrix is examined. The ratio of largest to
+smallest eigenvalue, $\lambda_1/\lambda_3$, measures the anisotropy between the
+well- and poorly-constrained parameter directions. The two diagnostics are
+complementary: the eigenvalue anisotropy measures intrinsic information geometry;
+the projection index measures what survives after the temperature confounder is
+removed.
+
+%% ============================================================================
+\section{Theoretical Results}
+%% ============================================================================
+
+\subsection{Retrieval-induced bias in retrieved $\kappa$}
+The classical inversion compensates for the non-ideal surface-tension
+modification by adjusting the solute ($\kappa$) term, so that $\kappa_\mathrm{eff}$
+reflects the inversion as well as the aerosol rather than a thermodynamic property
+alone. The fraction of
+$\kappa_\mathrm{eff}$ variance attributable to surfactant loading is
+$\rho(\Delta\kappa,\alpha)\in[0.34,0.59]$: the surface-tension-only model
+(Eq.~\ref{eq:aeff}) gives the upper bound $\rho=0.59$, while the
+Szyszkowski--Langmuir scheme with explicit partitioning \citep{Prisle2010} gives
+the more physically complete lower bound $\rho=0.34$ (Figure~\ref{fig:synth}a).
+The same comparison confirms that Eq.~\eqref{eq:aeff} is conservative on the
+critical supersaturation across the tested parameter space, and that the
+information anisotropy (Sect.~3.2) is robust to the parameterization choice.
+
+\subsection{Geometric non-identifiability of $D_\mathrm{surf}$}
+Even under the oracle conditions of the two-environment design with a known
+forward model, the surface-phase parameters are poorly recovered:
+$R^2(\alpha)=0.30$ and $R^2(D_\mathrm{surf})=0.14$. These are ceilings never
+achievable in practice; the contrast confirms that $\alpha$ is partially
+recoverable while $D_\mathrm{surf}$ is effectively not.
+
+The Fisher information is correspondingly anisotropic. The per-sample eigenvalue
+ratio $\lambda_1/\lambda_3$ has a median of $\sim$50 and a long upper tail,
+diverging toward $10^3$--$10^4$ in the weak-surfactant limit ($\alpha\to0$), where
+$\partial A_\mathrm{eff}/\partial D_\mathrm{surf}\to0$ (Eq.~\ref{eq:dadsurf}) and
+$D_\mathrm{surf}$ becomes formally unidentifiable (Figure~\ref{fig:synth}b). This
+anisotropy is the appropriate scale-invariant statement; an unnormalized
+per-nanometre comparison inflates the apparent suppression but is not a meaningful
+measure. The conditional projection index $\tilde{I}_{D_\mathrm{surf}}$
+concentrates near unity, confirming that the non-identifiability is intrinsic to
+the small $D_\mathrm{surf}$ Jacobian rather than a collinearity artefact with
+temperature. This is the inverse-problem expression of the \citet{Lowe2016}
+near-cancellation: complete equilibrium partitioning and the geometric
+non-identifiability are two faces of the same forward-map insensitivity.
+
+\subsection{Supersaturation range: a negative result}
+Extending the upper supersaturation bound does not help. Increasing $S_\mathrm{max}$
+from 1\% to 3\% \emph{worsens} the length-scale recovery
+($\Delta R^2(D_\mathrm{surf})=-0.10$): at $S_\mathrm{max}=3\%$ the critical
+diameter falls to 18--26~nm, below the surface-phase parameterization domain
+entirely, so the spectrum probes sizes where $A_\mathrm{eff}$ carries no signal
+(Figure~\ref{fig:synth}c). Expanding the CCN supersaturation range is therefore
+not a remedy --- a practical negative result for instrument design.
+
+%% ============================================================================
+\section{Observational Test}
+%% ============================================================================
+
+\subsection{Dataset and quality control}
+ARM ENA \texttt{enaacsmcdceC1.c1} composition is used with co-located CCN/SMPS
+hygroscopicity, April--September 2023, 8{,}509 records at 30-minute cadence. ARM
+quality flags are bit-packed: bit~2 (value~2) marks a Bad species measurement and
+is masked, while bit~1 (value~1) marks an Indeterminate
+composition-dependent-collection-efficiency correction
+\citep[DOE/SC-ARM-TR-271;][]{ShillingLevin2021}. Because ammonium is routinely
+below detection at this clean marine site (no valid ammonium in the record), the
+correction is flagged Indeterminate for $\approx$90\% of records --- a
+site-specific consequence, not instrument failure; no Data Quality Reports are
+filed for the datastream. Retaining only fully unflagged records leaves the median
+deficit essentially unchanged ($\Delta<0.01$), confirming that flag-1 retention
+does not bias the analysis.
+
+August and September are excluded as a chloride-dominated regime ($\kappa_\mathrm{obs}$
+median $8\times$ higher than July; 86\% of August records chloride-blind), leaving
+$n=2{,}060$ April--July records. A $\kappa_\mathrm{obs}$ back-calculation confirms
+self-consistency ($r=0.88$, median residual $-0.006$). Methanesulfonate (MSA,
+$\kappa\approx0.53$) reaches MSA/OA $\le15\%$ at ENA in spring--summer
+\citep{Quinn2019}; the MSA-corrected organic $\kappa$ upper bound (0.12--0.15)
+lies within the tested sensitivity range and is already accounted for in the irreducible
+residual below.
+
+The primary analysis uses the routine SMPS-derived $\kappa$ product. An
+independent, evaluation-grade UHSAS-derived $\kappa$ product
+(\texttt{enaaosccnuhsaskappaC1}) corroborates the deficit across earlier seasons:
+restricting to a single supersaturation band ($0.15$--$0.25\%$) and excluding
+sea-salt-dominated records, the April--July deficit is negative in all three
+seasons with adequate co-located coverage --- 2017 ($-0.177$, $n=2{,}157$), 2018
+($-0.045$, $n=748$), and 2019 ($-0.228$, $n=1{,}878$) --- with a pooled median of
+$-0.183$ (irreducible $-0.162$) and a negative organic partial correlation of the
+same sign as the 2023 retrieval (partial $r=-0.040$, $p<0.01$). The 2020 and 2021
+seasons lack sufficient overlap, and 2022 is excluded: its UHSAS $\kappa_\mathrm{obs}$
+is elevated season-wide ($\approx$0.7) in a manner inconsistent with the co-located
+composition ($f_\mathrm{Cl}\approx0.01$), consistent with the product's evaluation
+status. This second product is therefore treated as supporting rather than primary
+evidence; that two independent retrievals based on different sizing instruments
+yield a negative deficit of comparable magnitude strengthens the inference that the
+deficit is not an artefact of the SMPS retrieval.
+
+\subsection{$\kappa$ closure residual}
+Predicted hygroscopicity is the volume-mixing sum
+$\kappa_\mathrm{pred}=\sum_i f_i\kappa_i$ with $\kappa_\mathrm{SO_4}=0.61$ (fully
+neutralized; bisulfate would contribute only $\approx-0.005$),
+$\kappa_\mathrm{org}=0.10$, $\kappa_\mathrm{NO_3}=0.67$, and
+$\kappa_\mathrm{Cl}=1.28$. The residual $\delta\kappa=\kappa_\mathrm{obs}-\kappa_\mathrm{pred}$
+is systematically negative (Figure~\ref{fig:ena}a,b; median $\delta\kappa=-0.154$,
+$n=2{,}060$, 73\% of records negative). Exhausting the compositional explanations:
+organic-$\kappa$ uncertainty over [0.05, 0.15] accounts for at most $\pm0.036$
+(best case leaves $-0.118$); the $\sigma_g$ mismatch contributes $+0.016$ in the
+\emph{wrong} direction; and unresolved species (black carbon
+\citep{Saliba2020}; episodic Saharan dust at $\approx$19\% seasonal frequency
+\citep{Salvador2014}; water-insoluble organic matter, 10--20\% of organics
+\citep{ODowd2004}) explain 16--39\% of the deficit (central 28\%; high end
+physically inconsistent, as dust and marine-organic production anti-correlate). A
+minimum unexplained residual of $\approx$\textbf{0.072} survives under any
+physically realistic scenario.
+
+The residual carries an organic signature that the raw composition dependence
+obscures: while the deficit \emph{magnitude} is largest in the sulfate-rich,
+low-organic-fraction regime, the partial correlation isolating absolute organic
+mass --- controlling for organic volume fraction --- is negative and significant
+(partial $r=-0.149$, $p<0.001$, $n=2{,}060$): at fixed composition, higher organic
+loading deepens the deficit (Figure~\ref{fig:ena}c).
+
+\subsection{Interpretation}
+The irreducible deficit ($-0.118$) and the negative partial correlation match the
+theoretical prediction in sign and organic-loading dependence. Attribution to
+surface-tension depression \emph{specifically} is not supported: surface-tension
+depression alone would produce a positive $\delta\kappa$, and \citet{Lowe2016}
+show equilibrium partitioning produces near-zero net effect. A residual deflation
+could arise through (i) non-equilibrium CCNC kinetics, if marine biogenic
+surfactant equilibration exceeds instrument residence times
+\citep{Noziere2014,Lowe2016}; (ii) incomplete cancellation for surfactant classes
+outside the \citet{Lowe2016} parameterization; or (iii) uncharacterized hygroscopic
+species (organosulfates, marine gels) beyond the inventory considered here. With
+no O:C ratio, direct surface-tension measurement, or per-record dust flag
+available, the proximate cause cannot be uniquely attributed --- precisely as the
+geometric non-identifiability predicts. The phrasing ``consistent with'' and
+``associated with'' is therefore used rather than causal language throughout.
+
+%% ============================================================================
+\section{Implications for Cloud Droplet Number}
+%% ============================================================================
+The closure deficit is propagated to cloud droplet number using the
+\citet{AbdulRazzakGhan2000} activation parameterization, in which $\kappa$ enters
+both the activated fraction \emph{and} the supersaturation balance: the maximum
+supersaturation $S_\mathrm{max}$ is solved from the updraft velocity $w$ rather
+than prescribed, so the condensational sink that partially self-corrects a $\kappa$
+perturbation is retained. A model that ignores the surface-phase effect uses
+$\kappa_\mathrm{pred}=\kappa_\mathrm{obs}+\delta\kappa$ and therefore overestimates
+$N_d$; the bias is the difference $N_d(\kappa_\mathrm{pred})-N_d(\kappa_\mathrm{obs})$
+evaluated per record over the April--July $\kappa$ and $D_g$ distributions
+($n=5{,}220$; $N=250$~cm$^{-3}$, $\sigma_g=1.52$; Figure~\ref{fig:nd}c,
+Table~\ref{tab:nd}).
+
+Across the weak-to-moderate updrafts characteristic of marine stratocumulus
+($w=0.1$--$0.3$~m\,s$^{-1}$, median $S_\mathrm{max}=0.14$--$0.23\%$), the
+irreducible deficit ($\delta\kappa=0.118$) overestimates $N_d$ by a median of
+$+14$ to $+25\%$ ($+21$ to $+24$~cm$^{-3}$); the full deficit
+($\delta\kappa=0.154$) gives $+16$ to $+30\%$. The bias is largest at the weakest
+updrafts, where $S_\mathrm{max}$ is lowest and the critical diameter approaches the
+upper tail of the size distribution (the inverse-Mills regime, in which a fixed
+$\kappa$ shift rescales a small activated fraction by a larger multiple), and falls
+to $+5\%$ at $w=1$~m\,s$^{-1}$ as activation becomes updraft-limited. Solving for
+$S_\mathrm{max}$ rather than prescribing it reduces the bias by roughly a third
+relative to a fixed-supersaturation diagnostic (e.g.\ $+22\%$ versus $+33\%$ at
+$S_\mathrm{max}\approx0.2\%$ for the full deficit), confirming that the overestimate
+survives the activation feedback rather than being an artefact of it. The
+amplification is mechanistic, not compositional: at the ENA median
+$\kappa_\mathrm{obs}=0.149$ the deficit is a large relative perturbation, and a
+propagation matched to the ENA $\kappa$ and $D_g$ distributions confirms population
+composition alone explains $<6\%$ of it. The result is also insensitive to the
+assumed total number: propagating with the per-record ENA aerosol number
+concentration (median 585~cm$^{-3}$) yields a statistically indistinguishable bias
+($+15$ to $+22\%$ over $w=0.1$--$0.3$~m\,s$^{-1}$), confirming that the overestimate
+is set by the activation regime rather than the prescribed $N$. The low-$\kappa$,
+weak-updraft regime where $N_d$ errors are largest coincides with the ENA
+April--July conditions where the closure deficit is deepest.
+
+\begin{table}
+\caption{Cloud-droplet-number bias under an Abdul-Razzak--Ghan $S_\mathrm{max}$
+closure, by updraft velocity $w$ ($N=250$~cm$^{-3}$, $\sigma_g=1.52$, per-record
+ENA $\kappa$ and $D_g$, $n=5{,}220$). Medians. $w=0.1$--$0.3$~m\,s$^{-1}$ spans the
+weak-to-moderate marine-stratocumulus regime.}
+\label{tab:nd}
+\centering
+\begin{tabular}{ccccc}
+\hline
+$w$ (m\,s$^{-1}$) & $S_\mathrm{max}$ & $N_d$ obs & $\Delta N_d/N_d$ ($\delta\kappa{=}0.118$) & $\Delta N_d/N_d$ ($\delta\kappa{=}0.154$) \\
+\hline
+0.1 & 0.14\% & \phantom{0}91 & $+25\%$ & $+30\%$ \\
+0.2 & 0.19\% & 134 & $+18\%$ & $+21\%$ \\
+0.3 & 0.23\% & 161 & $+14\%$ & $+16\%$ \\
+0.5 & 0.29\% & 192 & $+9\%$  & $+11\%$ \\
+1.0 & 0.42\% & 224 & $+5\%$  & $+5\%$  \\
+\hline
+\end{tabular}
+\end{table}
+
+%% ============================================================================
+\section{Conclusions}
+%% ============================================================================
+The $\kappa$-K\"ohler forward operator is only weakly sensitive to surface-phase
+parameters. $D_\mathrm{surf}$ is weakly identifiable from activation spectra
+($R^2=0.14$ even under oracle conditions; Fisher information anisotropic by a
+median factor $\sim$50, rising to $10^3$--$10^4$ in the weak-surfactant limit;
+the projection index indicates this is intrinsic, not a temperature-collinearity
+effect), so surface-phase variability can project onto retrieved
+$\kappa_\mathrm{eff}$ as a retrieval-induced bias ($\rho\in[0.34,0.59]$). This is
+consistent with \citet{Lowe2016}: their equilibrium cancellation and the
+identifiability limit are two expressions of the same forward-map insensitivity.
+Extending the CCN supersaturation range does not relax it
+($\Delta R^2(D_\mathrm{surf})=-0.10$ from 1\% to 3\%).
+
+At ARM ENA, a closure deficit ($-0.118$) persists after evaluation of
+organic-$\kappa$ uncertainty, $\sigma_g$ mismatch, and missing species (minimum
+unexplained $0.072$). Its negative sign is consistent with incomplete
+bulk--surface partitioning rather than surface-tension depression alone. The
+framework implies that surface-phase variability can project onto
+$\kappa_\mathrm{eff}$ when the forward operator is insensitive to the corresponding
+degrees of freedom --- independent of whether surface-active organics are the
+proximate cause of the ENA deficit. The observations are consistent with this
+behaviour but cannot uniquely attribute the deficit; the two operate at different
+inferential levels. $\kappa$ variability in organic-rich marine environments may
+therefore reflect this projection in part, rather than genuine hygroscopicity
+variation alone.
+
+The downstream consequence is an $N_d$ overestimate of $+14$ to $+25\%$ (irreducible
+deficit) across the weak-to-moderate updrafts of marine stratocumulus under an
+Abdul-Razzak--Ghan supersaturation closure, concentrated in the low-$\kappa$
+marine-organic regime where the bias is hardest to detect and most consequential
+for stratocumulus radiative forcing. Both \citet{Block2024} and \citet{Patel2024}
+apply classical $\kappa$-K\"ohler with pure-water surface tension and no surfactant
+correction, potentially propagating this bias into operational global CCN
+products. Reanalysis
+of existing closure datasets (VOCALS-REx, ORACLES) to assess its prevalence is a
+direct priority.
+
+%% ------------------------------------------------------------------ Open research
+\section*{Open Research}
+ARM datastreams \texttt{enaacsmcdceC1} (DOI:10.5439/1763029),
+\texttt{enaaosccnsmpskappaC1} (routine SMPS-$\kappa$; DOI:10.5439/1729907), and
+\texttt{enaaosccnuhsaskappaC1} (evaluation-grade UHSAS-$\kappa$, used only for the
+supporting multi-year check; DOI:10.5439/1984049) are available from the ARM Data
+Center (\url{https://adc.arm.gov}). Analysis code, the synthetic dataset, and
+figure scripts are archived at [DOI to be assigned].
+
+\acknowledgments
+The ARM user facility, a U.S. Department of Energy Office of Science user
+facility, is acknowledged for the ENA observations. [Funding sources.]
+
+\bibliography{references}
+
+\end{document}

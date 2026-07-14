@@ -1,0 +1,150 @@
+% ============================================================================
+%  DRAFT (v5, RESET): observation -> Nd consequence -> MCB susceptibility.
+%  Primary result from the PRODUCTION SMPS kappa product. Optical UHSAS product
+%  is evaluation-grade (dev processing) and disclosed as a lower-weight cross-check.
+%  Supersedes the +14-25% Nd numbers in ccn_surfactant_grl.tex.
+%
+%  Numbers from: lowss_accum_kappa.py (size/SS-resolved deficit + bootstrap SE),
+%  nd_bias_FINAL.py / nd_bias_regime.py (two-mode ARG, Smax-from-w),
+%  tsweep_robustness.py (T-robustness), albedo_consequence.py (susceptibility),
+%  smps_uhsas_paired.py / smps_uhsas_sizedist.py (instrument comparison).
+%  REGENERATE and re-verify all numbers before submission.
+% ============================================================================
+
+%% ---- KEY POINTS (each < ~140 rendered chars) ----
+\begin{keypoints}
+\item In the standard SMPS-based retrieval at ARM ENA, CCN-derived $\kappa$ matches
+bulk composition for the largest accumulation particles but is $\sim$0.10 lower for
+smaller ones --- a size-resolved hygroscopicity deficit
+\item Under an updraft-resolved activation closure this overestimates $N_d$ by
+$\sim$10\% at typical marine loading, rising to $\sim$20\% in clean air (robust 278--298\,K)
+\item The bias peaks in the clean, low-$N_d$, high-susceptibility regime central to
+marine cloud brightening, where it most distorts inferred aerosol--cloud forcing
+\end{keypoints}
+
+%% ---- ABSTRACT (~150 words; trim before submission) ----
+\begin{abstract}
+The hygroscopicity parameter $\kappa$ is widely treated as an intrinsic aerosol
+property and embedded in operational cloud condensation nuclei (CCN) products.
+April--July observations at the ARM Eastern North Atlantic site, using the standard
+SMPS-based retrieval, indicate a size-resolved hygroscopicity gradient: for the
+largest accumulation-mode particles (critical diameter $\sim$180\,nm) retrieved
+$\kappa$ equals the bulk-composition prediction, whereas for smaller accumulation
+particles ($\sim$140\,nm) it is lower by $\delta\kappa\approx0.10$ (bootstrap
+$z\approx28$). Propagated through an Abdul-Razzak--Ghan closure in which the peak
+supersaturation is solved from the updraft --- retaining the condensational feedback
+--- this gradient overestimates cloud droplet number by $\sim$10\% at typical marine
+loading and $\sim$20\% in clean air at moderate updrafts, robustly across the marine
+boundary-layer temperature range. Because cloud-albedo susceptibility is greatest in
+clean, low-$N_d$ clouds --- the marine-cloud-brightening regime --- the bias is
+largest where it most distorts inferred aerosol--cloud radiative forcing. The
+deficit's mechanism cannot be uniquely resolved from activation spectra alone.
+\end{abstract}
+
+%% ============================================================================
+\section{A Size-Resolved Closure Deficit}
+%% ============================================================================
+We compare CCN-retrieved hygroscopicity $\kappa_\mathrm{obs}$, derived at each
+supersaturation (SS) setpoint from the critical activation diameter, against the
+value predicted from bulk PM$_1$ ACSM composition, $\kappa_\mathrm{pred}$
+(volume-weighted; $\kappa_\mathrm{SO_4}{=}0.61$, $\kappa_\mathrm{org}{=}0.10$,
+$\kappa_\mathrm{NO_3}{=}0.67$, $\kappa_\mathrm{Cl}{=}1.28$). We treat
+$\kappa_\mathrm{obs}$ --- the direct measurement of which particles activate --- as
+the reference, and $\kappa_\mathrm{pred}$ as the composition-based assumption under
+test. Because $\kappa_\mathrm{obs}$ is retrieved per SS setpoint, evaluating it
+across setpoints probes successively smaller activating particles, isolating any
+size dependence (production SMPS product, QC-screened, $n\approx1.1\times10^4$,
+April--July 2023; medians with bootstrap standard errors).
+
+At the lowest setpoint ($S\approx0.07\%$; median critical diameter $\sim$183\,nm),
+$\kappa_\mathrm{obs}=0.279\pm0.002$ is statistically indistinguishable from
+$\kappa_\mathrm{pred}=0.283\pm0.002$ ($\delta\kappa=+0.004\pm0.003$): for the largest
+accumulation particles, bulk composition predicts the retrieved hygroscopicity. At
+$S\approx0.16\%$ ($\sim$142\,nm), $\kappa_\mathrm{obs}=0.184\pm0.003$ yields
+$\delta\kappa=+0.099\pm0.004$ ($z\approx28$). The pattern is a \emph{size-resolved}
+gradient: the deficit is absent for the largest accumulation particles and grows
+toward smaller ones. Because the $\sim$140\,nm particles concerned are
+accumulation-mode and contribute to the PM$_1$ mass defining $\kappa_\mathrm{pred}$,
+this is not a bulk-versus-Aitken sampling mismatch. The low-$S$ agreement also
+constrains $\kappa_\mathrm{pred}$ directly --- a large unmeasured refractory
+(sea-salt) contribution would raise the true $\kappa$ above the retrieved value at
+$\sim$180\,nm, which is not observed.
+
+\paragraph{Instrument basis.} The result above uses the production SMPS-based
+($\kappa$) product. An independent optical-sizing (UHSAS-based) product yields a
+smaller or absent deficit; however, that product is processed at evaluation maturity
+(development VAP, older processing version) rather than as a standard release, so we
+report the SMPS-based deficit as the primary result and treat the UHSAS product as a
+lower-weight cross-check. We retain a methodological caution: because $\kappa$
+scales as $D_c^{-3}$, retrieved $\kappa$ is sensitive to the absolute sizing, so
+single-instrument closure deficits should be interpreted with the sizing basis
+stated explicitly.
+
+%% ============================================================================
+\section{Consequence for Cloud Droplet Number and Marine Cloud Brightening}
+%% ============================================================================
+We propagate the deficit to cloud droplet number $N_d$ using the
+\citet{AbdulRazzakGhan2000} activation parameterization, in which $\kappa$ enters
+both the activated fraction and the supersaturation balance: the peak
+supersaturation $S_\mathrm{max}$ is solved from the updraft velocity $w$, so the
+condensational sink that partially buffers a $\kappa$ perturbation is retained
+(prescribing $S_\mathrm{max}$ instead removes this feedback and inflates the bias).
+The aerosol is a two-mode lognormal fit to the QC-screened ENA size distributions
+(Aitken $D_g\approx45$\,nm; accumulation $D_g\approx171$\,nm), and each mode's
+$\kappa$ is evaluated self-consistently at the realized $S_\mathrm{max}$.
+
+The $N_d$ overestimate is regime-dependent (Table~\ref{tab:nd_regime}). At typical
+accumulation loading it is $\sim$10\% across weak-to-moderate stratocumulus updrafts
+($w=0.1$--$0.3$\,m\,s$^{-1}$), because the realized $S_\mathrm{max}$
+($\sim$0.09--0.15\%) activates particles near the large end of the accumulation mode
+where the deficit is small. In clean marine air --- lower aerosol number, weaker
+competition, higher $S_\mathrm{max}$ --- activation reaches the $\sim$140\,nm
+particles carrying the $\delta\kappa\approx0.10$ deficit, and the overestimate rises
+to $\sim$20\% (to $\sim$25\% at $w=0.5$\,m\,s$^{-1}$). The magnitudes are robust
+across the marine boundary-layer temperature range (278--298\,K: clean 15--21\%,
+typical 7--12\%).
+
+\begin{table}
+\caption{$N_d$ overestimate (\%) from using $\kappa_\mathrm{pred}$ in place of
+$\kappa_\mathrm{obs}$, by updraft and accumulation-mode number, under the
+Abdul-Razzak--Ghan $S_\mathrm{max}$ closure ($\kappa_\mathrm{pred}=0.283$).}
+\label{tab:nd_regime}
+\centering
+\begin{tabular}{cccc}
+\hline
+$w$ (m\,s$^{-1}$) & clean ($N{\approx}120$) & typical ($N{\approx}408$) & polluted ($N{\approx}700$) \\
+\hline
+0.1 & $+11\%$ & $+4\%$  & $+1\%$  \\
+0.2 & $+19\%$ & $+9\%$  & $+6\%$  \\
+0.3 & $+22\%$ & $+13\%$ & $+9\%$  \\
+0.5 & $+29\%$ & $+15\%$ & $+13\%$ \\
+\hline
+\end{tabular}
+\end{table}
+
+This regime dependence is the consequential point. Cloud-albedo susceptibility to
+$N_d$ is greatest in clean, low-$N_d$ clouds, where the Twomey relationship is
+unsaturated --- the conditions targeted by marine cloud brightening
+\citep[e.g.][]{Latham2008,PlatnickTwomey1994}. The bias is therefore largest where
+the albedo response to a given fractional $N_d$ change is largest. Through the
+two-stream susceptibility $\partial A/\partial \ln N_d = A(1-A)/3$, a $\sim$20\%
+$N_d$ error in a clean stratocumulus ($N_d\sim70$\,cm$^{-3}$, $A\sim0.46$) gives an
+albedo error $\Delta A\approx0.017$, versus $\Delta A\approx0.008$ for the $\sim$10\%
+error at typical loading --- roughly twice the local shortwave-forcing error in the
+susceptible regime (order several W\,m$^{-2}$ overcast; illustrative, instantaneous,
+local rather than global).
+
+\paragraph{Scope and caveats.} (i) The bias is expressed relative to a
+bulk-composition reference $\kappa_\mathrm{pred}$; $\kappa_\mathrm{obs}$ is the direct
+activation measurement. (ii) Magnitudes are robust across the marine boundary-layer
+temperature range. (iii) The mechanism of the size-resolved deficit ---
+size-dependent composition, mixing state, kinetic limitation, or a surface-phase
+process --- is not determined here, and the $N_d$ consequence is independent of it;
+the deficit does not track bulk organic fraction. Consistent with an identifiability
+analysis of activation spectra, CCN data alone cannot attribute the gradient to a
+specific surface-phase mechanism. (iv) The primary result uses the production
+SMPS-based $\kappa$ product; an evaluation-grade optical product yields a smaller
+deficit, and retrieved $\kappa$ carries an intrinsic $D_c^{-3}$ sizing sensitivity.
+The robust statement is that, in the standard product, the deficit is real,
+size-resolved, and consequential for $N_d$ in the clean marine regime most relevant
+to cloud brightening.
