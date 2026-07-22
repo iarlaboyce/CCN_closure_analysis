@@ -1,4 +1,6 @@
-"""Is the Nd bias robust to temperature? Re-run typical & clean regimes across marine BL T."""
+"""Is the Nd bias robust to temperature? Re-run typical & clean regimes across marine BL T.
+Aitken N=235 is the direct trapezoidal-integration value (see nd_bias_arg_closure.py),
+not the raw fitted-lognormal amplitude (769), which extrapolates below the 15nm data cutoff."""
 import numpy as np, glob, os
 from scipy.io import netcdf_file
 from scipy.special import erfc
@@ -24,7 +26,7 @@ def bias(w,Nacc,T):
     es=611.2*np.exp(17.67*(T-273.15)/(T-29.65));Ac=4*Mw*sig/(Rg*T*rhow);Ar=Ac/2
     al=g_*Mw*L/(cp*Rg*T**2)-g_*Ma/(Rg*T);ga=Rg*T/(es*Mw)+Mw*L**2/(cp*P*Ma*T)
     G=1/(rhow*Rg*T/(es*Dv*Mw)+rhow*L/(ka*T)*(L*Mw/(Rg*T)-1))
-    MD=[(769,45e-9,1.69),(Nacc,171e-9,1.41)]
+    MD=[(235,45e-9,1.69),(Nacc,171e-9,1.41)]
     Sc=lambda k,D:np.sqrt(4*Ac**3/(27*k*D**3))
     def smax(ks):
         z=(2*Ar/3)*np.sqrt(al*w/G);inv=0
@@ -41,6 +43,6 @@ def bias(w,Nacc,T):
     kv=float(kobs_f(np.clip(Sm,mids[0],mids[-1])))
     return (Nd([kpred,kpred],smax([kpred,kpred]))-Nd([kv,kv],Sm))/Nd([kv,kv],Sm)*100
 print("Nd overestimate (%) vs temperature, at w=0.2 m/s")
-print(f"{'T (K)':>7} {'clean N=120':>12} {'typical N=408':>14}")
+print(f"{'T (K)':>7} {'clean N=120':>12} {'typical N=200':>14}")
 for T in [278,283,288,293,298]:
-    print(f"{T:>7} {bias(0.2,120,T):>11.1f}% {bias(0.2,408,T):>13.1f}%")
+    print(f"{T:>7} {bias(0.2,120,T):>11.1f}% {bias(0.2,200,T):>13.1f}%")

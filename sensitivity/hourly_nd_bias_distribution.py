@@ -113,10 +113,15 @@ pcts = np.percentile(overestimates[:,0], [5,25,50,75,95])
 print(f"  5th/25th/median/75th/95th percentile: {pcts[0]:+.1f}% / {pcts[1]:+.1f}% / {pcts[2]:+.1f}% / {pcts[3]:+.1f}% / {pcts[4]:+.1f}%")
 print(f"  fraction of hours with positive (overestimate) bias: {np.mean(overestimates[:,0]>0)*100:.1f}%")
 
-# clean vs typical loading split (accum-mode N2 as the loading proxy)
-clean = overestimates[overestimates[:,1] < 200]
-typical = overestimates[(overestimates[:,1] >= 300) & (overestimates[:,1] < 550)]
-print(f"\n  Clean-loading hours (N_acc<200 cm-3, n={len(clean):,}): median bias = {np.median(clean[:,0]):+.1f}%, "
+# clean vs typical loading split (accum-mode N2 as the loading proxy).
+# Thresholds are the actual 25th percentile (clean) and a band around the
+# actual median (typical) of the campaign's own N2 distribution -- not
+# arbitrary round numbers.
+p25, p50 = np.percentile(hourly_N2, [25, 50])
+clean = overestimates[overestimates[:,1] < p25]
+typical = overestimates[(overestimates[:,1] >= p50*0.8) & (overestimates[:,1] < p50*1.2)]
+print(f"\n  N_acc 25th percentile = {p25:.0f} cm-3, median = {p50:.0f} cm-3")
+print(f"  Clean-loading hours (N_acc<{p25:.0f} cm-3, n={len(clean):,}): median bias = {np.median(clean[:,0]):+.1f}%, "
       f"IQR=[{np.percentile(clean[:,0],25):+.1f}, {np.percentile(clean[:,0],75):+.1f}]%")
-print(f"  Typical-loading hours (300<=N_acc<550 cm-3, n={len(typical):,}): median bias = {np.median(typical[:,0]):+.1f}%, "
+print(f"  Typical-loading hours ({p50*0.8:.0f}<=N_acc<{p50*1.2:.0f} cm-3, n={len(typical):,}): median bias = {np.median(typical[:,0]):+.1f}%, "
       f"IQR=[{np.percentile(typical[:,0],25):+.1f}, {np.percentile(typical[:,0],75):+.1f}]%")
