@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+
+# Raw/large data -- not tracked, re-derivable from ARM DOIs in README.md
+*.nc
+data/
+ccn_data/enaaosccnsmpskappaC1.c1/
+ccn_data/enaaosccnuhsaskappaC1.c1/
+ccn_data/enaacsmcdceC1.c1/
+ccn_data/enaacsmcdceC1.c2/
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
