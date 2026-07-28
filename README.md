@@ -1,8 +1,7 @@
 # Supersaturation-dependent CCN-kappa closure at ARM ENA
 
 Analysis code for "A supersaturation-dependent kappa discrepancy in marine CCN
-retrievals and its consequences for cloud droplet number and albedo
-susceptibility at the ARM Eastern North Atlantic site" (Boyce et al.,
+retrievals at the ARM Eastern North Atlantic site" (Boyce et al.,
 submitted to ACP).
 
 This repository contains only the scripts that directly reproduce a number,
